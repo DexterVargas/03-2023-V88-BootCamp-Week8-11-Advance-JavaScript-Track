@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css?family=Lato:wght@300;400;700&display=swap');
+
+@import url('https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap');
+
+body{
+    background-color: #f9f3ea;
+    color: #001233;
+    font-family: 'Lato', sans-serif;
+	text-align: center;
+}
+div{
+	display: inline-block;
+	vertical-align: top;
+}
+p{
+	margin: 15px 5px;
+}
+input{
+	margin: 5px;
+	font-size: 1.3em;
+	padding: 5px 20px;
+}
+input[type='submit']{
+	border: none;
+	background-color: #5a97e7;
+	color: #ffff;
+	border-radius: 5px;
+	height: auto;
+	opacity: .6;
+}
+input[type='submit']:hover{
+	opacity: 1;
+}
+
+div.online_user, div.log_container{
+	display: inline-block;
+	width: fit-content;
+	height: auto;
+	margin: 10px;
+	border: 1px solid #001233;
+	background-color: rgb(239, 244, 242);
+	border-radius: 20px;
+	text-align: left;
+	font-size: 1em;
+	vertical-align: top;
+	padding: 10px;
+}
+div.log_container{
+	width: 350px;
+	height: 200px;
+	background-color: rgb(255, 255, 255);
+	overflow-y: scroll;
+}
+div.chat-panel{
+	text-align: left;
+
+}
+div p{
+	padding: 5px;
+	width: fit-content;
+	border-radius: 10px;
+	background-color: rgb(214, 214, 220);
+	margin: 10px 5px;
+}
+.win{
+	display: block;
+	background-color: rgba(86, 247, 113, 0.5);
+	font-size: 1.1;
+	font-weight: bolder;
+}
+
+.user_holder{
+	font-weight: bold;
+}
+.chat{
+	background-color: rgba(132, 182, 234, 0.5);
+}
+.left{
+	margin-left: 50px;
+	background-color: rgba(249, 152, 135, 0.3);
+	opacity: .6;
+}
+.online{
+	background-color: rgba(205, 240, 239, 0.5);
+}
+
+#background{
+	width: 800px;
+	height:260px;
+	background: url('/images/background_blanka.gif');
+	background-size: cover;
+	float: left;
+}
+
+#player1{
+	background: url('/images/ken.png');
+	width:70px;
+	height:80px;
+	position:absolute;
+	/* top:185px;
+	left:100px; */
+
+}
+#player2{
+	background: url('/images/ken.png');
+	width:70px;
+	height:80px;
+	position:absolute;
+	transform: scaleX(-1);
+	/* top: 185px;
+	left: 650px; */
+}
+#healthbar1{
+	width:200px;
+	height:20px;
+	background-color:lightgreen;
+	border:3px solid green;
+	position:absolute;
+	top:30px;
+	left:50px;
+}
+#healthbar2{
+	width:200px;
+	height:20px;
+	background-color:pink;
+	border:3px solid red;
+	position:absolute;
+	top:30px;
+	left:550px;
+}
+.stance { 
+	animation: stances steps(4) .5s infinite; 
+}
+.hadouken { 
+	animation: hadoukens steps(4) .5s infinite; 
+}
+.punch { 
+	animation: punchs steps(3) 0.15s infinite; 
+}
+.round-kick { 
+	animation: round_kicks steps(5) .5s infinite; 
+}
+.front-kick { 
+	animation: front_kicks steps(5) .5s infinite; 
+}
+.duck { 
+	animation: ducks steps(1) .2s infinite; 
+}
+.walk { 
+	animation: walks steps(5) .5s infinite; 
+}
+.explode { 
+	animation: explode steps(4) .5s 1; 
+}
+.jump {
+	transition: ease 0.5s cubic-bezier(0.99, 0.005, 0, 0.42);
+	top: -100px;
+	animation: jump steps(7) 1s infinite;
+}
+
+@keyframes jump {
+	from { background-position: 0px -640px; }
+	0%   { transform: translateY(0); }
+	30%  { transform: translateY(-100px); }
+	50%  { transform: translateY(-100px); }
+	60% { transform: translateY(-100px); }
+	80% { transform: translateY(-100px); }
+	100% { transform: translateY(-100px); }
+	to { background-position: -490px -640px; }
+}
+@keyframes explode {
+	from { background-position:0px -400px; }
+	to { background-position:-280px -400px; }
+}
+@keyframes walks {
+	from { background-position:0px -240px; }
+	to { background-position:-350px -240px; }
+}
+@keyframes ducks {
+	from { background-position:0px -720px; }
+	to { background-position:-70px -720px; }
+}
+@keyframes front_kicks {
+	from { background-position:0px -480px; }
+	to { background-position:-350px -480px; }
+}
+@keyframes round_kicks {
+	from { background-position:0px -560px; }
+	to { background-position:-350px -560px; }
+}
+@keyframes punchs {
+	from { background-position:0px -160px; }
+	to { background-position:-210px -160px; }
+}
+@keyframes hadoukens {
+	from { background-position:0px -0px; }
+	to { background-position:-280px -0px; }
+}
+@keyframes stances {
+	from { background-position:0px -80px; }
+	to { background-position:-280px -80px; }
+}
+
+input{
+	position: absolute;
+	left: 370px;
+	top: 280px;
+
+}

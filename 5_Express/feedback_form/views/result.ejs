@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/stylesheets/style.css">
+		<title>Feedback Form - Result</title>
+
+	</head>
+	<body>
+		<form>
+			<h1>Submitted Entry</h1>
+			<label>Your name (optional):</label>
+			<input type="text" value="<%= userData.name %>" class="res" disabled> 
+			<p></p>
+			<label> Course Title:</label>
+			<input type="text" value="<%= userData.course %>" class="res" disabled> 
+			<p></p>
+			<label>Give Score(1-10):  </label>
+			<input type="text" value="<%= userData.score %>" class="res" disabled> 
+			<p></p>
+			<label>Reason:</label>
+			<textarea class="res" disabled><%= userData.reason %></textarea>
+			<a href="/"><input type="button" value="Return" class="btn"></a>
+		</form>
+	</body>
+</html>

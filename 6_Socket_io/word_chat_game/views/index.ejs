@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/stylesheets/style.css">
+		<title>Word Chat Game | Guess the word</title>
+		<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script> -->
+		<script type="text/javascript" src="/socket.io/socket.io.js"></script>
+		<script type ="text/javascript">
+			document.addEventListener("DOMContentLoaded", (event) => {
+				let socket = io();
+				let userName = prompt("Please enter your name", "master buten senpai");
+				//trigger socket smsg to server
+				socket.emit('new_user', userName);
+
+				let historyLog = document.querySelector('.log_container');
+				let userList = document.querySelector('.online_user');
+				let form = document.querySelector('form');
+				let btn_send = document.querySelector('.btn_send');
+				let chatInput = document.querySelector('#chatbox');
+				//recieve guess word from server
+				socket.on('wordToGuess', function (data) {
+					document.querySelector('.wordGuess').textContent = data.word;
+				});
+				//when someone send a chat
+				btn_send.addEventListener('click', (e) => {
+					e.preventDefault();
+					(chatInput.value == '')? chatInput.value = '_': chatInput.value;
+					socket.emit('chat', {id: socket.id, user: userName, chatBox: chatInput.value});
+					chatInput.value = '';
+				});
+				//update every time someone chats
+				socket.on('updateLog', function (data) { 
+					console.log(data); 
+					log(data.all_history);
+				});
+				//get current connected user
+				socket.on('online_user', function (data) { 					
+					console.log(data); 
+					online(data.current_user);
+					log(data.all_history);
+					return false;
+				});
+
+				//if someone disconnect - update all user
+				socket.on('updateAll', function (data) { 					
+					console.log(data); 
+					online(data.current_user);
+					log(data.all_history);
+					return false;
+				});
+				//if guessed the word, clear the element
+				socket.on('wordGuessed', function (word) {
+					document.querySelector('.wordGuess').textContent = '';
+				});
+				//func for OL user
+				function online(onlineUser) {
+					document.querySelector('.online_user').innerHTML = '';
+					for (let i=0;i<onlineUser.length;i++) {
+						document.querySelector('.online_user').innerHTML += '<p>'+onlineUser[i].avatar + ' ' + onlineUser[i].user + '<a class="pm" user_id ="'+ onlineUser[i].id +'"> PM</a></p>';
+					}
+				}
+				//func for history
+				function log(logHistory) {
+					document.querySelector('.log_container').innerHTML = '';
+					for (let i=0;i<logHistory.length;i++) {
+						document.querySelector('.log_container').innerHTML += logHistory[i].log;
+					}
+				}
+				
+				// document.getElementsByClassName('pm').addEventListener('click', (e) => {
+				// 	let sendTo = document.querySelector('a').getAttribute('user_id');
+				// 	console.log(sendTo);
+				// 	socket.emit('send_pm', {sender: socket.id, receiver: sendTo, msg: 'hello'});
+				// });
+				// socket.on('pmToMe', (data)=>{
+				// 	alert(data.msg);
+				// });
+			});
+		</script>
+	</head>
+	<body>
+		<div class="online_user"></div>
+		
+		<div class="chat-panel">
+			<h1 class="wordGuess">De_t_r</h1>		
+			<div class="log_container"></div>
+			<form>
+				<input type="text" name="chatbox" id="chatbox" value="" required>
+				<input type="submit" value="📩Send" class="btn_send">
+			</form>
+		</div>
+	</body>
+</html>

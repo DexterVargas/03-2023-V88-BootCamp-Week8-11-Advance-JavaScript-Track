@@ -1,0 +1,74 @@
+class BasicAlgo {
+	constructor() {
+		
+	}
+	sum(num1, num2){
+		// return num1 + num2;
+	}
+	countDownBy8() {
+		for (let i = 2019; i > 0; i -= 8) {
+			console.log(i);
+		}
+		// return '2019 2011 2003 1995 1987 1979 1971 1963 1955 1947 1939 1931 1923 1915 1907 1899 1891 1883 1875 1867 1859 1851 1843 1835 1827 1819 1811 1803 1795 1787 1779 1771 1763 1755 1747 1739 1731 1723 1715 1707 1699 1691 1683 1675 1667 1659 1651 1643 1635 1627 1619 1611 1603 1595 1587 1579 1571 1563 1555 1547 1539 1531 1523 1515 1507 1499 1491 1483 1475 1467 1459 1451 1443 1435 1427 1419 1411 1403 1395 1387 1379 1371 1363 1355 1347 1339 1331 1323 1315 1307 1299 1291 1283 1275 1267 1259 1251 1243 1235 1227 1219 1211 1203 1195 1187 1179 1171 1163 1155 1147 1139 1131 1123 1115 1107 1099 1091 1083 1075 1067 1059 1051 1043 1035 1027 1019 1011 1003 995 987 979 971 963 955 947 939 931 923 915 907 899 891 883 875 867 859 851 843 835 827 819 811 803 795 787 779 771 763 755 747 739 731 723 715 707 699 691 683 675 667 659 651 643 635 627 619 611 603 595 587 579 571 563 555 547 539 531 523 515 507 499 491 483 475 467 459 451 443 435 427 419 411 403 395 387 379 371 363 355 347 339 331 323 315 307 299 291 283 275 267 259 251 243 235 227 219 211 203 195 187 179 171 163 155 147 139 131 123 115 107 99 91 83 75 67 59 51 43 35 27 19 11 3';
+	}
+	celciusToFahrenheit(cDegrees) {
+		let fahr = (9 / 5) * cDegrees + 32;
+		// return fahr;
+	}
+	makeItBig(arr) {
+		for (let i = 0; i < arr.length; i++) {
+			if (arr[i] > 0) {
+				arr[i] = 'big';
+			} 
+		}
+		// return arr;
+	}
+	double(arr) {
+		for (let i = 0; i < arr.length; i++) {
+			arr[i] *= 2; 
+		}
+		// return arr;
+	}
+	returnArrayCountGreaterThanY(arr, y) {
+		let counter = 0;
+		for (let i = 0; i < arr.length; i++) {
+			if (arr[i] > y) {
+				counter += 1;
+			} 
+		}
+		// return counter;
+	}
+	sigma(num) {
+		let sumSigma = 0;
+		for (let i = 1; i <= num; i++) {
+		  	sumSigma += i;
+		} 
+		// return sumSigma;
+	}
+	factorial(num) {
+		let sum = 1;
+		for (let i = 1; i <= num; i++) {
+		  	sum = sum * i;
+		}
+		// return sum;
+	}
+	swapTowardCenter(arr) {
+		let newArr = [];
+		for (let i = arr.length-1; i >= 0; i--) {
+			newArr.push(arr[i])
+		}
+		// return newArr;
+	}
+	threesFives(num) {
+		let sum = 0;
+		for (let i = 1; i <= num; i++) {
+			if (i % 3 != 0) {
+				if (i % 5 != 0) {
+				sum += i;
+				}
+			}
+		}
+		// return sum;
+	  }
+}
+module.exports = BasicAlgo

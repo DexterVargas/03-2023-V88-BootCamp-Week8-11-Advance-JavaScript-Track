@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/stylesheets/style.css">
+		<link rel="shortcut icon" href="chrome://branding/content/icon32.png" type="image/x-icon">
+		<title>Feedback Form - Fill up</title>
+	</head>
+	<body>
+		<form action="/result" method="POST">
+			<h1>Feedback Form</h1>
+			<label for="name">Your name (optional):</label>
+			<input type="text" name="name" id="name" placeholder="Enter name">
+			<p></p>
+			<label for="course"> Course Title:</label>
+			<select name="course" id="course">
+				<option value="PHP_Track">PHP Track</option>
+				<option value="JavaScript_Track">JavaScript Track</option>
+				<option value="Backend_Track">Backend Track</option>
+				<option value="Dump_Track">Dump Track</option>
+			</select>
+			<p></p>
+			<label for="score">Give Score(1-10):</label>
+			<select name="score" id="score">
+				<option value="1">1</option>
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4">4</option>
+				<option value="5">5</option>
+				<option value="6">6</option>
+				<option value="7">7</option>
+				<option value="8">8</option>
+				<option value="9">9</option>
+				<option value="10" selected>10</option>
+			</select>
+			<p></p>
+			<label for="reason">Reason:</label>
+			<textarea name="reason" placeholder="Share your reason why give us that score.. Type Here.."></textarea>
+
+			<input type="submit" value="Submit" class="btn_submit">
+		</form>
+	</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<script src="script.js"></script>
+		<title>Objection Your Honor</title>
+		<script>
+			document.addEventListener("DOMContentLoaded", function () {
+				
+				// I. When defendant is younger than 18 yrs old.
+				// let’s say imprisonment term for this case is 3 years, 3 months, 3 days
+				// and the age of someone that can be convicted is within 18 to 75 years old.
+				let case1 = new Case("Malicious Mischief", 3, 3, 3, 18, 75);	
+				let prosecutor = new Prosecutor ("John", 30);
+				let defendant1 = new Defendant ("Girlie", 5);
+
+				prosecutor.prosecute(defendant1, case1);
+
+				TrialCourt.initiateTrial(defendant1, prosecutor);
+				/*
+					Name: Girlie
+					Age: 5 years old
+					Case Title: Malicious Mischief
+					Filed by: John
+					Verdict: NOT GUILTY
+				*/   
+
+				// II. When defendant's age is within 18 to 75 years old.
+
+				// let’s say imprisonment term for this case is 3 years, 3 months, 3 days
+				// and the age of someone that can be convicted is within 18 to 75 years old.
+				let case2 = new Case("Malicious Mischief", 3, 3, 3, 18, 75);
+				let prosecutor2 = new Prosecutor ("John", 30);
+				let defendant2 = new Defendant ("Onel", 25);
+
+				prosecutor2.prosecute(defendant2, case2);
+				// let’s say today is December 17, 2020
+				TrialCourt.initiateTrial(defendant2, prosecutor2); 
+				/* Name: Onel
+				   Age: 25 years old
+				   Case Title: Malicious Mischief
+				   Filed by: John
+				   Verdict: GUILTY
+				   Release date:  21 March 2024  
+				*/
+			});
+		</script>
+	</head>
+	<body>
+		<img src="diag.png" alt="CLASS DIAGRAM">
+		<pre>
+			// I. When defendant is younger than 18 yrs old.
+				// let’s say imprisonment term for this case is 3 years, 3 months, 3 days
+				// and the age of someone that can be convicted is within 18 to 75 years old.
+
+				let case1 = new Case("Malicious Mischief", 3, 3, 3, 18, 75);	
+				let prosecutor = new Prosecutor ("John", 30);
+				let defendant1 = new Defendant ("Girlie", 5);
+
+				prosecutor.prosecute(defendant1, case1);
+
+				TrialCourt.initiateTrial(defendant1, prosecutor);
+				/*
+					Name: Girlie
+					Age: 5 years old
+					Case Title: Malicious Mischief
+					Filed by: John
+					Verdict: NOT GUILTY
+				*/   
+
+				// II. When defendant's age is within 18 to 75 years old.
+
+				// let’s say imprisonment term for this case is 3 years, 3 months, 3 days
+				// and the age of someone that can be convicted is within 18 to 75 years old.
+				
+				let case2 = new Case("Malicious Mischief", 3, 3, 3, 18, 75);
+				let prosecutor2 = new Prosecutor ("John", 30);
+				let defendant2 = new Defendant ("Onel", 25);
+
+				prosecutor2.prosecute(defendant2, case2);
+				// let’s say today is December 17, 2020
+				TrialCourt.initiateTrial(defendant2, prosecutor2); 
+				/* 
+					Name: Onel
+					Age: 25 years old
+					Case Title: Malicious Mischief
+					Filed by: John
+					Verdict: GUILTY
+					Release date:  21 March 2024  
+				*/
+		</pre>
+	</body>
+</html>

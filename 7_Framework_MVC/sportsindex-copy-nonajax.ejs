@@ -1,0 +1,29 @@
+<%- include('partials/header.ejs') %>
+
+		<div class="main-container">
+			<div class="search-container">
+				<form action="/search" method="POST">
+					<label for="search">Search Users</label>
+					<input type="text" name="name" id="search" value ="">
+					<label><input type="checkbox" name="gender" value="F" />Female</label>
+					<label><input type="checkbox" name="gender" value="M"/>Male</label>
+					<label>Sports</label>
+					<label><input type="checkbox" name="sports" value="1" />Basketball</label>
+					<label><input type="checkbox" name="sports" value="2" />Volleyball</label>
+					<label><input type="checkbox" name="sports" value="3" />Baseball</label>
+					<label><input type="checkbox" name="sports"  value="4" />Soccer</label>
+					<label><input type="checkbox" name="sports"  value="5"/>Football</label>
+					<input type="submit" value="Search">
+				</form>
+			</div><!--
+		--><div class="player-container">
+				<h1>&#171;Player List&#187;</h1>
+				<h2><% if (data == '') {%> <%= '🕵️‍♂️🤷‍♂️No Player Match! ⛹️🏋️🚵🤸🏌️🏄‍♂️🧗‍♂️🏃‍♂️🕺💃' %> <% }%></h2>
+					<% for (const val of data) { %>				
+				<div class= "player-thumbnail-container">
+					<img src="<%= '/images/'+ val.image_path+'' %>" alt="players-thumbnails">
+					<p class="player-name"><%= val.name+' '+ val.gender %></p>
+				</div> 
+					<% } %>
+			</div>
+<%- include('partials/footer.ejs') %>

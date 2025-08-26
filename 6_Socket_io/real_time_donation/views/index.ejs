@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/stylesheets/style.css">
+		<title>Real-time Donation | Community Pantry in Philippines</title>
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+		<script type="text/javascript" src="/socket.io/socket.io.js"></script>
+		<script type ="text/javascript">
+			$(document).ready(function () {
+				let socket = io(); 
+				$(document).on('click', '.btn_donate', function () {
+					socket.emit('donate', {id: socket.id});
+				});
+				//redeem
+				$(document).on('click', '.btn_redeem', function () {
+					if ($('#amount').text() =='0') {
+						alert('You cant redeem at this moment.');
+					} else {
+						socket.emit('redeem', {id: socket.id});
+					}
+				});
+				//when someone donated
+				socket.on('thanks_donate_message', function (data) { 
+					console.log(data); 
+					$('#amount').text(data.donate);
+					document.querySelector('.donation_container').innerHTML += '<p> 🙏'+ data.msg + '</p>';
+					return false;
+				});
+				//when someone redeemed
+				socket.on('thanks_redeem_message', function (data) { 
+					console.log(data); 
+					$('#amount').text(data.donate);
+					document.querySelector('.donation_container').innerHTML += '<p> 🤝'+ data.msg + '</p>';
+					return false;
+				});
+				//get current connected user
+				socket.on('online_user', function (data) { 
+					document.querySelector('.online_user').innerHTML = '';
+					console.log(data); 
+					for (let i=0;i<data.length;i++) {
+						document.querySelector('.online_user').innerHTML += '<p> 🟢'+ data[i].user + '</p>';
+					}
+					return false;
+				});
+			});
+		</script>
+	</head>
+	<body>
+		<h1>Total Cash Donation: $<span id="amount">0</span></h1>
+		<p>Give according to one's capacity;</p>
+		<p>Take according to one's need.</p>
+		<p>
+			<input type="button" value="Donate $10" class="btn_donate">
+			<input type="button" value="Redeem $10" class="btn_redeem">
+		</p>
+		<div class="online_user"></div>
+		<div class="donation_container"></div>
+	</body>
+</html>

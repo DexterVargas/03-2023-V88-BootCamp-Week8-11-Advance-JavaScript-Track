@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "ejs": "^3.1.8",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "mysql2": "^3.2.0",
+    "path": "^0.12.7",
+    "fs": "0.0.1-security",
+    "js-yaml": "^4.0.0"
+  },
+  "scripts": {
+    "test": "./node_modules/.bin/mocha src/application/test/*.test.js",
+    "start": "nodemon --inspect=0.0.0.0 src/app.js"
+  },
+  "name": "login_registration",
+  "version": "1.0.0",
+  "main": "app.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "chai": "^4.3.0",
+    "mocha": "^8.2.1",
+    "nodemon": "^2.0.7"
+  },
+  "description": ""
+
+}

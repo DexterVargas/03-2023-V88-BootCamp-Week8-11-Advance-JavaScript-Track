@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/stylesheets/style.css">
+		<title>Real-time Donation | Community Pantry in Philippines</title>
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+		<script type="text/javascript" src="/socket.io/socket.io.js"></script>
+		<script type ="text/javascript">
+			$(document).ready(function (){
+				let socket = io(); 
+				$(document).on('click', 'input', function () {
+					socket.emit('raise', {id: socket.id});
+				});
+				socket.on('updateLog', function (data) { 
+					console.log(data); 
+					log(data.all_history);
+					return false;
+				});
+				//get current connected user
+				socket.on('online_user', function (data) { 					
+					console.log(data); 
+					online(data.current_user);
+					log(data.all_history);
+					return false;
+				});
+				//if someoen disconnet - update all user
+				socket.on('updateAll', function (data) { 					
+					console.log(data); 
+					online(data.current_user);
+					log(data.all_history);
+					return false;
+				});
+				//func for OL user
+				function online(onlineUser) {
+					document.querySelector('.online_user').innerHTML = '';
+					for (let i=0;i<onlineUser.length;i++) {
+						document.querySelector('.online_user').innerHTML += '<p>'+onlineUser[i].avatar + ' ' + onlineUser[i].user + '</p>';
+					}
+				}
+				function log(logHistory) {
+					document.querySelector('.log_container').innerHTML = '';
+					for (let i=0;i<logHistory.length;i++) {
+						document.querySelector('.log_container').innerHTML += logHistory[i].log;
+					}
+				}
+			});
+		</script>
+	</head>
+	<body>
+		<p><input type="button" value="🖐️Raise Hand"></p>
+		<div class="online_user"></div>
+		<div class="log_container"></div>
+	</body>
+</html>

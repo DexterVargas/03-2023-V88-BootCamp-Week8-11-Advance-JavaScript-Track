@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/stylesheets/style.css">
+		<title>Registration | Login</title>
+	</head>
+	<script>
+
+	</script>
+	<body>
+		<fieldset>
+			<% if (regErrs != null) {
+				for (const val of regErrs) { %>
+				<p id="error"> <%= val %> </p>
+				<% }
+			} %>
+			<% if (regOks != null) {
+				for (const val of regOks) { %>
+				<p id="create"> <%= val %> </p>
+				<% }
+			} %>
+			<form action="/register" method="POST" class="signup">
+				<label for="first_name">First Name:</label>
+				<input type="text" name="first_name" id="first_name" value="" placeholder="first name">
+				<label for="last_name">Last Name:</label>
+				<input type="text" name="last_name" id="last_name" value="" placeholder="last name">
+				<label for="email">Email:</label>
+				<input type="text" name="email" id="email" value="" placeholder="email@mail.com">
+				<label for="password">Password:</label>
+				<input type="password" name="password" id="password" value="" placeholder="password">
+				<label for="confirm-password">Password:</label>
+				<input type="password" name="confirm_password" id="confirm-password" value="" placeholder="confirm password">
+				<input type="submit" value="Register">
+			</form>
+			<legend><h1>Register</h1></legend>
+		</fieldset>
+		<fieldset>
+			<% if (loginErrs != null) {
+					for (const val of loginErrs) { %>
+					<p id="error"> <%= val %> </p>
+					<% }
+				} %>
+			<form action="/login" method="POST" class="login">
+				<label for="login_email">Email Address:</label><input type="text" name="login_email" id="email" value="" placeholder="example@mail.com">
+				<label for="password">Password:</label><input type="password" name="login_password" id="password" value="" placeholder="enter password">
+				<input type="submit" value="Login">
+			</form>
+			<legend><h1>Login</h1></legend>
+		</fieldset>
+	</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/stylesheets/style.css">
+		<title>MultiPLayer Game</title>
+		<script type="text/javascript" src="/socket.io/socket.io.js"></script>
+		<script src="/script/streetLib.js"></script>
+		<script>
+			document.addEventListener("DOMContentLoaded", (event) => {
+				
+				let socket = io();
+				let players = [];
+				let myCurrentID;
+				let ken = '';
+				let bg = document.getElementById('background');
+				let opp= '';
+				//settings for player 1
+				socket.on('newplayer',(data) => {
+					//console.log(data);
+					bg.innerHTML = '';
+					bg.innerHTML += data.el;
+					myCurrentID = socket.id;
+				});
+				//settings for player 2
+				socket.on('addplayer',(data)=>{
+					//console.log(data);
+					bg.innerHTML = '';
+					for (let i = 0; i < data.length; i++) {
+						bg.innerHTML += data[i].el;
+					}
+					players = data;
+					myCurrentID = socket.id;
+				});
+				//The game will start and the connection of player starts
+				document.querySelector('input').addEventListener('click', function (e) {
+					console.log('Game start');
+					socket.emit('start');
+				});
+
+				//emit from server to all
+				socket.on('startBattle', function () {
+					console.log(myCurrentID , players);
+					for (let i = 0; i < players.length; i++) {
+						if (myCurrentID == players[i].id) {
+							console.log(players[i]);
+							//the one who click will be assigned to div ids == to role
+							if (players[i].role == 'player1') {
+								ken = new Player(myCurrentID, players[i].top, players[i].left);
+								ken.character = document.getElementById(players[i].role);
+								ken.get().controllers();
+
+								opp = new Player(players[1].id, players[1].top, players[1].left);
+								opp.character = document.getElementById(players[1].role);
+								opp.get();
+
+							} else if (players[i].role == 'player2') {
+								ken = new Player(myCurrentID, players[i].top, players[i].left);
+								ken.character = document.getElementById(players[i].role);
+								//opp = document.getElementById('player1');
+								ken.get().controllers();
+
+								opp = new Player(players[0].id, players[0].top, players[0].left);
+								opp.character = document.getElementById(players[0].role);
+								opp.get();
+							}
+						} 
+						
+					}
+						// emit current state of myPlayer
+						setInterval(() => {
+							socket.emit('myPos', {id: socket.id, y: ken.top, x: ken.left, hp: ken.health, attack: ken.action});
+						}, 1000/20);
+						
+						//recieve state of opponent 
+						socket.on('OpponentPosUpdate', (opponent) =>{
+							//opp.character.classList.remove('walk', 'jump', 'duck', 'punch','front_kick', 'round_kick', 'stance' );
+							opp.character.className = 'stance';
+							opp.top = opponent.y;
+							opp.left = opponent.x;
+							opp.health = opponent.hp;
+							opp.action = opponent.attack;
+							// if (opponent.attack == 'walk') {
+							// 	opp.walkLeft();
+							// } else if (opponent.attack == 'duck') {
+							// 	opp.duck();
+							// } else if (opponent.attack == 'jump') {
+							// 	opp.jump();
+							// } else if (opponent.attack == 'punch') {
+							// 	opp.punch();
+							// } else if (opponent.attack == 'front_kick') {
+							// 	opp.front_kick();
+							// } else if (opponent.attack == 'round_kick') {
+							// 	opp.round_kick();
+							// } 
+							opp.get();
+						});
+						
+					});
+
+
+			});
+		</script>
+	</head>
+	<body>
+		<div id="background">
+		</div>
+		<input type="button" value="Start">
+		<!-- <div class="chat-panel">
+			<div class="log_container"></div>
+			<div class="online_user"></div>
+			<form>
+				<input type="text" name="chatbox" id="chatbox" value="" required>
+				<input type="submit" value="📩Send" class="btn_send">
+			</form>
+			
+		</div> -->
+	</body>
+</html>

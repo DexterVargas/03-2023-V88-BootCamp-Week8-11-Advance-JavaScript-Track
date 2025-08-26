@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="style.css">
+		<script src="script.js"></script>
+		<title>Musical Instrument</title>
+		<script>
+			// document.addEventListener("DOMContentLoaded", function () {
+			// 	// const nota = new Instrument();
+			// 	// nota.addNote('do', 3).addNote('re', 3).addNote('mi', 3).addNote('fa', 3).addNote('do', 3).removeLastNote().shuffleRecord().changeNote(2,'ti',7).showLogs().autoCompose(20).showLogs();
+			// });
+
+			/*
+				DO IT IN THE FUTURE,,,,,,,,,
+					1. 1 piano/1 xylo = 1 instance each ONLY.
+					2. Per click on ech intrument keys will key_notes and pitch to the record variable
+					3. Add buttons like (btn delete last record,btn modify any keynotes_recorded, btn for play record, btn for autocompose recorded, btn for shuffle)
+					4. work on how to modify pitch
+					5. just do it all.
+			*/
+		</script>
+	</head>
+	<body>
+		<div class="piano-container">
+			<span class="key"><span class="pitch"></span><audio class="notes do" src="/musical_instrument/audio/notes/do.mp3"></audio></span>
+			<span class="key"><span class="pitch"></span><audio class="notes re" src="/musical_instrument/audio/notes/re.mp3"></audio></span>
+			<span class="key"><span class="pitch"></span><audio class="notes mi" src="/musical_instrument/audio/notes/mi.mp3"></audio></span>
+			<span class="key" ><span class="pitch"></span><audio class="notes fa" src="/musical_instrument/audio/notes/fa.mp3"></audio></span>
+			<span class="key"><span class="pitch"></span><audio class="notes sol" src="/musical_instrument/audio/notes/sol.mp3"></audio></span>
+			<span class="key"><span class="pitch"></span><audio class="notes la" src="/musical_instrument/audio/notes/la.mp3"></audio></span>
+			<span class="key"><audio class="notes ti" src="/musical_instrument/audio/notes/ti.mp3"></audio></span>
+			<p><input type="number" id="piano_num" placeholder="num of keys"><input type="button" value="Auto Compose" id="piano_autoCompose"></p>
+			<!-- <input type="button" value="Play Compose" id="piano_play_compose"> -->
+		</div>
+		<div class="piano-container">
+			<span class="xylo_key"><span class="dot"></span><span class="dot2"></span><audio class="xylo_notes do" src="/musical_instrument/audio/xylophone/1.wav"></audio></span>
+			<span class="xylo_key"><span class="dot"></span><span class="dot2"></span><audio class="xylo_notes re" src="/musical_instrument/audio/xylophone/2.wav"></audio></span>
+			<span class="xylo_key"><span class="dot"></span><span class="dot2"></span><audio class="xylo_notes mi" src="/musical_instrument/audio/xylophone/3.wav"></audio></span>
+			<span class="xylo_key"><span class="dot"></span><span class="dot2"></span><audio class="xylo_notes fa" src="/musical_instrument/audio/xylophone/4.wav"></audio></span>
+			<span class="xylo_key"><span class="dot"></span><span class="dot2"></span><audio class="xylo_notes sol" src="/musical_instrument/audio/xylophone/5.wav"></audio></span>
+			<span class="xylo_key"><span class="dot"></span><span class="dot2"></span><audio class="xylo_notes la" src="/musical_instrument/audio/xylophone/6.wav"></audio></span>
+			<span class="xylo_key"><span class="dot"></span><span class="dot2"></span><audio class="xylo_notes ti" src="/musical_instrument/audio/xylophone/7.wav"></audio></span>
+			<p><input type="number" id="xylo_num" placeholder="num of keys"><input type="button" value="Auto Compose" id="xylo_autoCompose"></p>
+			<!-- <input type="button" value="Play Compose" id="xylo_play_compose"> -->
+		</div>
+	</body>
+</html>

@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap');
+
+body{
+    background-color: #f9f3ea;
+    color: #001233;
+    font-family: 'Lato', sans-serif;
+	text-align: center;
+}
+input[type='button']{
+	border: none;
+	background-color: #5a97e7;
+	color: #ffff;
+	border-radius: 5px;
+	padding: 5px 20px;
+	height: auto;
+	opacity: .6;
+	margin: 20px;
+	font-size: 1.3em;
+}
+input[type='button']:hover{
+	opacity: 1;
+}

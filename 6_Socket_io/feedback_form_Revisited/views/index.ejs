@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/stylesheets/style.css">
+		<title>Feedback Form | Revisited</title>
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+		<script type="text/javascript" src="/socket.io/socket.io.js"></script>
+		<script type ="text/javascript">
+			$(document).ready(function (){
+				let msgCompiler = '';
+				var socket = io(); 
+				$(document).on('click', '.btn_submit', function () {
+					msgCompiler = '';
+					socket.emit('posting_form', { name: $('#name').val(), course_title: $('#course').val(), score: $('#score').val(), reason: $('#reason').val() });
+
+					socket.on('updated_message', function (data) { 
+					console.log(data.msg); 
+					msgCompiler+=data.msg;
+					});
+					socket.on('id_number', function (data) { 
+						console.log(data.msg); 
+						msgCompiler+=data.msg;
+						log(msgCompiler);
+					});
+					function log(params) {
+						document.querySelector('div').innerHTML = params;
+						$('#name').val('');
+						$('#course').val('PHP Track');
+						$('#score').val('10');
+						$('#reason').val('');
+					}
+					return false;
+				});
+				
+			 });
+		</script>
+	</head>
+	<body>
+		<div>
+		</div>
+		<form>
+			<h1>Feedback Form</h1>
+			<label for="name">Your name (optional):</label>
+			<input type="text" name="name" id="name" value="" placeholder="Enter name">
+			<p></p>
+			<label for="course"> Course Title:</label>
+			<select name="course" id="course">
+				<option value="PHP Track">PHP Track</option>
+				<option value="JavaScript Track">JavaScript Track</option>
+				<option value="Backend Track">Backend Track</option>
+				<option value="Dump Track">Dump Track</option>
+			</select>
+			<p></p>
+			<label for="score">Give Score(1-10):</label>
+			<select name="score" id="score">
+				<option value="1">1</option>
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4">4</option>
+				<option value="5">5</option>
+				<option value="6">6</option>
+				<option value="7">7</option>
+				<option value="8">8</option>
+				<option value="9">9</option>
+				<option value="10" selected>10</option>
+			</select>
+			<p></p>
+			<label for="reason">Reason:</label>
+			<textarea id="reason" name="reason" placeholder="Share your reason why give us that score.. Type Here.."></textarea>
+			<p></p>
+			<input type="submit" value="Submit" class="btn_submit">
+		</form>
+	</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/stylesheets/style.css">
+		<title>Free Coupons</title>
+	</head>
+	<body>
+		<div class="main-container">
+			<h1>Welcome		<% if ((customer == '') || !(customer)) {%> 
+				Customer
+			<% } else { %>
+				<%= customer %>
+			<% } %>
+			</h1>
+			<p>We're giving away <span>free coupons</span></p>
+			<p>as a token of appreciation</p>
+			<% if (free_count > 0) { %>
+			<p>for first <b><%= free_count %> </b> customer(s)</p>
+			<% }
+			if ((customer == '') || !(customer)) {%> 
+			<form action="/claim" method="POST">
+				<label for="name">Kindly type your name:</label>
+				<input type="text" name="name" id="name"  class="customer-name" value="anonymous">
+				<input class = "btn-submit" type="submit"  value="Submit">
+			</form>
+			<% } else { %>
+			<form class="form-coupon" action="/reset" method="POST">
+			<% if (free_count > 0) {%> 
+				<label class="discount">50% Discount</label>
+				<label class="ticket-number"><%= Math.floor((Math.random() * (9999999-1000000))+1000000); %></label>
+			<% } else { %>
+				<label class="discount">Sorry!</label>
+				<label class="ticket-number">Unavailable</label>
+			<% } %>
+				<input class ="btn-reset" type="submit" name ="reset" value="Reset count">
+				<a href="/"><input class = "btn-claim" type="button" value="Claim again"></a>
+			</form>
+			<% } %>
+		</div>
+  	</body>
+</html>

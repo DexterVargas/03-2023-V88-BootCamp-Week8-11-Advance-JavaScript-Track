@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<meta charset="utf-8">
+		<link rel="stylesheet" href="style.css">
+		<title>AJAX CORS</title>
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+		<script>
+			$(document).ready(() => {
+				let searchRes = '';
+				$.get('/default', function(data){
+					searchRes = '';
+					searchRes = data;
+					console.log(data);
+					document.querySelector('.container').innerHTML = searchRes;	
+				}, 'json');
+				$('#link1, #link2').click(function() {
+					searchRes = '';
+					//console.log($(this).text(), $(this).attr('link'));
+					$.get($(this).attr('link'), function(data){
+							searchRes += data;
+							console.log(data);
+							document.querySelector('.container').innerHTML = searchRes;	
+					}, 'json');
+					let txt_temp = $('#current').text();
+					let link_temp = $('#current').attr('link');
+					$('#current').text($(this).text()).attr('link', $(this).attr('link'));
+					$(this).text(txt_temp).attr('link', link_temp);
+				});
+				$('.container').on('scroll', function() {
+					if($(this)[0].scrollHeight - $(this).scrollTop() <= $(this).outerHeight()) {
+						$('.container').scroll(0,0);
+						console.log($('#current').attr('link'));
+						$.get($('#current').attr('link'), function(data){
+							searchRes += data;
+							console.log(data);
+							document.querySelector('.container').innerHTML = searchRes;						
+						}, 'json');
+					}
+				})
+			});
+		</script>
+	<body>
+		<h1 id="current" link="/currency">Crytocurrency</span>
+		<h2><a id="link1" link="/platforms">Finance Platforms</a><a id="link2" link="/exchanges">Exchanges</a></h2>
+		<div class="main-container">
+			<div class="container">
+			</div>
+			<!-- <p>
+				<input type="button" value="Previous 10" class="prev">
+				<input type="button" value="List 100" class="top">
+				<input type="button" value="Next 10" class="next">
+			</p> -->
+		</div>
+	</body>	   
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="/stylesheets/style.css">
+		<title>EJS Awards | Details</title>
+	</head>
+	<body>
+		<header>
+			<h1>V88 | Awards</h1>
+		</header>
+		<div class="detail-main-container">
+			<h1><%= award.title %></h1>
+			<div class="img-container">
+                <img src="/images/details-award-<%= award.img_ext %>.png" alt="details thumbnail" title="Congrats!!">
+			</div>
+			<p>Date: <%= award.date %></p>
+			<p>Awarded by: <%= award.awarded_by %></p>
+			<p>Technologies</p>
+			<ul>
+				<% for(const tech in award.tech_stack) {%>
+				<li><%= award.tech_stack[tech] %></li>
+				<% } %>
+			</ul>
+		</div>
+	</body>
+</html>

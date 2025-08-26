@@ -1,0 +1,4 @@
+TDD is not about testing nor automating, it is about analyzing and designing at the same time you test what you do. If developing an app, Its not time friendly if the goal is to finish the app as soon as possibly can. 
+
+It consumes a lot of time testing, testing and testing with no coding, coding, coding of the actual app. But it kinda helps to have a quality code and design. Code can be check and debugged as early as possible. I think it will help a lot in big projects to avoid future problems on the code but ofcourse condidering the time.. testing code is time consuming.
+

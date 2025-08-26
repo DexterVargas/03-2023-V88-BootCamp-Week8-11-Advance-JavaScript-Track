@@ -1,0 +1,53 @@
+body{
+    background-color: aliceblue;
+}
+span{
+    display: inline-block;
+    width: 200px;
+    height: 50px;
+    border-radius: 20px;
+    text-align: center;
+    line-height: 50px;
+    color:dimgray;
+    margin: 20px;
+    cursor: pointer;
+    z-index: 1;
+}
+span:hover{
+    opacity: .6;
+}
+#green{
+    background-color: #CCE8CC;
+}
+#blue{
+    background-color:#7CB9FF;
+}
+#orange{
+    background-color: #FFD9A4;
+}
+#reset{
+    margin-left: 400px;
+    background-color: #FE928F;
+}
+#canvas{
+    display: block;
+    width: 99%;
+    height: 80vh;
+    border: 1px solid #535252;
+    margin: 0 auto;
+    overflow: hidden;
+    z-index: 2;
+    position: relative;
+}
+@keyframes fadeOut {
+    0% { opacity: 1;}
+    50% { opacity: 0.5;}
+    100% { opacity: 0;}
+}
+@keyframes expand {
+    0% { opacity: 0; transform: scale(.2); transition-timing-function: ease-out;}
+    25% { opacity: 0.3; transform: scale(.4); transition-timing-function: ease-out;}
+    50% { opacity: 0.6; transform: scale(.6); transition-timing-function: ease-out;}
+    75% { opacity: 0.9; transform: scale(.8); transition-timing-function: ease-out;}
+    100% { opacity: 1; transform: scale(1); transition-timing-function: ease-out;}
+}
